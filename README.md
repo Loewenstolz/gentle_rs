@@ -9,8 +9,9 @@ protocol cartoons that explain the underlying molecular events.
 The same engine also fits into broader computational biology workflows where
 external reference data matters. Prepared genome annotations, curated expert
 panels, and other imported resources can contribute directly to the same
-project state used by the GUI, CLI, and automation, so showcase figures remain
-auditable instead of being redrawn by hand.
+project state used by the graphical interface, the command line, and automated
+workflows, so showcase figures remain auditable instead of being redrawn by
+hand.
 
 Today, that already means GENtle can:
 
@@ -20,8 +21,8 @@ Today, that already means GENtle can:
   assay design through one shared engine family
 - render factual protocol cartoons and lineage graphs from the same project
   state instead of relying on hand-drawn figures
-- keep GUI, CLI, and automation routes aligned on the same deterministic
-  contracts
+- keep the graphical interface, the command line, and automated workflows
+  aligned on the same deterministic contracts
 
 ## Operations, Routines, and Specialists
 
@@ -30,17 +31,17 @@ forcing every user to work at the same level of abstraction.
 
 | Layer | What it is for | Typical examples | Where you meet it |
 | --- | --- | --- | --- |
-| Engine operations | One deterministic state transition or report step | `Digest`, `Ligation`, `Pcr`, `DesignPrimerPairs`, `DesignQpcrAssays`, `ExtractGenomeRegion` | GUI Engine Ops, shared shell, CLI JSON/workflow execution |
-| Routines | Named, typed workflow patterns with explainability and preflight | `gibson.two_fragment_overlap_preview`, `golden_gate.type_iis_single_insert`, `gateway.bp_single_insert`, `restriction.digest_ligate_extract_sticky` | `Patterns -> Routine Assistant...`, `routines list/explain/compare`, `macros template-run --validate-only` |
-| Specialists | Guided task-specific windows built on the same engine and routine ideas | `Patterns -> Gibson...`, DNA-window PCR tools, Routine Assistant | GUI-first planning and review flows |
-| Explanation artifacts | Factual outputs generated from the same project state | protocol cartoons, lineage graph, exported reports | README figures, SVG/PNG exports, Help/tutorial flows |
+| Engine operations | One deterministic state transition or report step | `Digest`, `Ligation`, `Pcr`, `DesignPrimerPairs`, `DesignQpcrAssays`, `ExtractGenomeRegion` | graphical interface Engine Ops, shared shell, command-line workflow execution |
+| Routines | Named, typed workflow patterns with explainability and preflight checks | `gibson.two_fragment_overlap_preview`, `golden_gate.type_iis_single_insert`, `gateway.bp_single_insert`, `restriction.digest_ligate_extract_sticky` | `Patterns -> Routine Assistant...`, `routines list/explain/compare`, `macros template-run --validate-only` |
+| Specialists | Guided task-specific windows built on the same engine and routine ideas | `Patterns -> Gibson...`, DNA-window PCR tools, Routine Assistant | planning and review flows centered on the graphical interface |
+| Explanation artifacts | Factual outputs generated from the same project state | protocol cartoons, lineage graph, exported reports | README figures, scalable vector graphics (SVG) / raster image (PNG) exports, Help/tutorial flows |
 
 The intended usage is:
 
 1. Use operations when you already know the exact atomic steps you want.
 2. Use routines when you want GENtle to help choose, explain, preflight, and
    bind a named cloning workflow.
-3. Use specialists when a workflow deserves a focused GUI for planning,
+3. Use specialists when a workflow deserves a focused graphical interface for planning,
    review, and export, but should still land on the same shared engine
    contracts underneath.
 
@@ -86,18 +87,11 @@ shared engine: one opened destination, one insert, two explicit junctions,
 correct 5' chew-back, annealing at both overlaps, polymerase fill-in, and
 ligase sealing.
 
-![GENtle Gibson lineage graph](docs/figures/gibson_single_insert_lineage.svg)
-
-And the same state remains inspectable as provenance: one `Gibson cloning`
-operation, two input sequences, two primer outputs, and one assembled product
-in the lineage graph.
-
 These README Gibson figures are generated from shared engine routes, not drawn
-by hand. Together they answer three different questions:
+by hand. Together they answer two different questions:
 
 1. What is Gibson at a glance?
 2. What exact mechanism is GENtle modeling?
-3. What concrete artifacts did the project produce?
 
 The conceptual hero is rendered directly by the built-in protocol-cartoon
 engine:
@@ -119,12 +113,11 @@ cargo run --quiet --bin gentle_cli -- \
   docs/figures/gibson_single_insert_protocol_cartoon.svg
 ```
 
-The lineage figure comes from the same tutorial baseline plus one deterministic
-Gibson apply + lineage export path. Exact regeneration commands for all three
-Gibson figures live in [`docs/figures/README.md`](docs/figures/README.md).
+Exact regeneration commands for the README Gibson figures live in
+[`docs/figures/README.md`](docs/figures/README.md).
 
 The protocol-cartoon command surface intentionally stays canonical under
-`protocol-cartoon ...` so scripted and AI-guided use does not need to choose
+`protocol-cartoon ...` so scripted and computer-assisted use does not need to choose
 between overlapping alias names.
 
 ### TP53/P53 Isoform Architecture
@@ -151,12 +144,13 @@ cargo run --quiet --bin gentle_cli -- \
 
 Offline TP73 cDNA-vs-genomic showcase: the `NM_001126241.3` transcript is
 derived locally from `test_files/tp73.ncbi.gb`, aligned against the same TP73
-genomic locus with the shared dotplot engine route, and then rasterized to PNG
+genomic locus with the shared dotplot engine route, and then rasterized to a
+raster image (PNG)
 for README display while preserving the basepair axis labels. The same graphic
-is available interactively in the GUI through a DNA window's `Dotplot map`
-mode and standalone `Dotplot` workspace, where it can be used for coordinate
-navigation back into the sequence context as a contribution to cloning-oriented
-analysis and design.
+is available interactively in the graphical interface through a DNA window's
+`Dotplot map` mode and standalone `Dotplot` workspace, where it can be used
+for coordinate navigation back into the sequence context as a contribution to
+cloning-oriented analysis and design.
 
 The TP73 dotplot figure was generated with:
 
@@ -172,24 +166,25 @@ cargo run --quiet --bin gentle_examples_docs -- \
   --drop-dotplot-metadata
 ```
 
-### Guided GUI Tutorials
+### Guided Graphical-Interface Tutorials
 
 ![GENtle Gibson testing tutorial in the Help window](docs/screenshots/screenshot_GUI_help_tutorial_testing_gibson.png)
 
-GENtle also ships guided GUI tutorials. For example, the Gibson specialist has
-a dedicated walkthrough in
+GENtle also ships guided tutorials for the graphical interface. For example,
+the Gibson specialist has a dedicated walkthrough in
 [`docs/tutorial/gibson_specialist_testing_gui.md`](docs/tutorial/gibson_specialist_testing_gui.md),
 and that guide is available directly through the Help window with associated
 screenshots. This keeps the interactive workflow teachable and reproducible:
-users can follow a stable step-by-step path inside the GUI, and contributors
-still gain a concrete reference sequence baseline for validation when needed.
+users can follow a stable step-by-step path inside the graphical interface, and
+contributors still gain a concrete reference sequence baseline for validation
+when needed.
 
 ## Ongoing Development
 
 GENtle is already practically useful, but it is still evolving in public. Some
 areas already have deeper specialists and richer visual explanation than
 others, and some generic routine families are still catching up with the
-strongest GUI flows.
+strongest graphical-interface flows.
 
 The README aims to show what is genuinely working today. The source of truth
 for current implementation status, open gaps, and execution order remains
@@ -199,20 +194,20 @@ for current implementation status, open gaps, and execution order remains
 
 | Flavor / workflow | Current support | Main engine route(s) | Current surface |
 | --- | --- | --- | --- |
-| Standard endpoint PCR | Shipped | `Pcr` | GUI `PCR`, shared-shell/CLI operation payload |
-| Advanced PCR | Shipped | `PcrAdvanced` | GUI `PCR Adv`, shared-shell/CLI operation payload |
-| Degenerate / randomized primer-library PCR | Shipped inside advanced PCR | `PcrAdvanced` | shared-shell/CLI operation payload |
-| PCR mutagenesis | Shipped | `PcrMutagenesis` | GUI `PCR Mut`, shared-shell/CLI operation payload |
-| Primer-pair design for one ROI | Shipped | `DesignPrimerPairs` | Engine Ops, CLI/shared-shell report routes |
+| Standard endpoint PCR | Shipped | `Pcr` | graphical interface `PCR`, shared-shell/command-line operation payload |
+| Advanced PCR | Shipped | `PcrAdvanced` | graphical interface `PCR Adv`, shared-shell/command-line operation payload |
+| Degenerate / randomized primer-library PCR | Shipped inside advanced PCR | `PcrAdvanced` | shared-shell/command-line operation payload |
+| PCR mutagenesis | Shipped | `PcrMutagenesis` | graphical interface `PCR Mut`, shared-shell/command-line operation payload |
+| Primer-pair design for one ROI | Shipped | `DesignPrimerPairs` | Engine Ops, command-line/shared-shell report routes |
 | Selection-first batch primer-pair design | Shipped | repeated `DesignPrimerPairs` | DNA-window PCR queue + Engine Ops batch results |
-| qPCR assay design | Shipped | `DesignQpcrAssays` | Engine Ops, CLI/shared-shell qPCR report routes |
+| qPCR assay design | Shipped | `DesignQpcrAssays` | Engine Ops, command-line/shared-shell qPCR report routes |
 | PCR protocol cartoons | Shipped baseline | `RenderProtocolCartoonSvg` | `pcr.assay.pair`, `pcr.assay.pair.no_product`, `pcr.assay.qpcr` |
 | Nested PCR | Planned | future `DesignPrimerPairs` family extension | tracked in roadmap |
 | Inverse PCR | Planned | future PCR modality extension | tracked in roadmap |
 | Long-range / multiplex / translocation PCR | Planned | future PCR modality extension | tracked in roadmap |
 
 This is an area where GENtle is already operational but still deepening. The
-core PCR engine family is shipped; richer specialist UX, broader modality
+core PCR engine family is shipped; richer specialist user experience, broader modality
 coverage, and more showcase-grade explanation layers are still being expanded.
 
 The design direction is to keep these PCR flavors on one deterministic engine
@@ -221,17 +216,17 @@ layering above, that means:
 
 - PCR execution lives in engine operations such as `Pcr`, `PcrAdvanced`,
   `PcrMutagenesis`, `DesignPrimerPairs`, and `DesignQpcrAssays`
-- PCR deep-dive GUI work lives in specialists and DNA-window tools
+- PCR deep-dive work in the graphical interface lives in specialists and DNA-window tools
 - PCR explanation lives in shared protocol-cartoon outputs such as
   `pcr.assay.pair`, `pcr.assay.pair.no_product`, and `pcr.assay.qpcr`
 
-For current detail on contracts and GUI behavior, see
+For current detail on contracts and graphical-interface behavior, see
 [`docs/protocol.md`](docs/protocol.md) and [`docs/gui.md`](docs/gui.md). For
 what is actively being built next, see [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Principles
 
-- One engine, many interfaces: GUI, CLI, JavaScript, and Lua all use the same core logic.
+- One engine, many interfaces: the graphical interface, the command line, JavaScript, and Lua all use the same core logic.
 - Provenance by default: derived results should be traceable and replayable.
 - Structured contracts: operations, results, and errors should be machine-readable.
 - Thin adapters: biology logic lives in the engine, not in frontend-specific code.
@@ -241,8 +236,8 @@ what is actively being built next, see [`docs/roadmap.md`](docs/roadmap.md).
 - Architecture: [`docs/architecture.md`](docs/architecture.md)
 - Roadmap: [`docs/roadmap.md`](docs/roadmap.md)
 - Protocol: [`docs/protocol.md`](docs/protocol.md)
-- GUI manual: [`docs/gui.md`](docs/gui.md)
-- CLI manual: [`docs/cli.md`](docs/cli.md)
+- Graphical-interface manual: [`docs/gui.md`](docs/gui.md)
+- Command-line manual: [`docs/cli.md`](docs/cli.md)
 - Tutorial guide: [`docs/tutorial/README.md`](docs/tutorial/README.md)
 - Executable tutorial hub: [`docs/tutorial/generated/README.md`](docs/tutorial/generated/README.md)
 - Agent interfaces tutorial: [`docs/agent_interfaces_tutorial.md`](docs/agent_interfaces_tutorial.md)
